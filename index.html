@@ -264,7 +264,7 @@ section.s{padding:110px 0 0}
 @media(max-width:820px){.ro2{grid-template-columns:1fr}}
 
 /* arsenal */
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--graphite);margin-top:6px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--graphite);margin-top:6px}
 .seg button{text-align:left;padding:16px 20px;border-radius:8px;border:1px solid transparent;transition:all .25s}
 .seg button b{display:block;font:500 clamp(16px,19.6px,21px) var(--display)}
 .seg button span{font:500 12px var(--mono);letter-spacing:.2em;color:var(--tx2);text-transform:uppercase}
@@ -371,7 +371,7 @@ header.nav.hide{transform:translateY(-140%);opacity:0;pointer-events:none}
 .rel{border-radius:10px}
 .badge,.fin{border-radius:10px}
 .ro2{border-radius:14px}
-.seg{border-radius:20px;grid-template-columns:repeat(4,1fr)}.seg button{border-radius:14px}
+.seg{border-radius:20px;grid-template-columns:repeat(5,1fr)}.seg button{border-radius:14px}
 .apn{border-radius:20px}.mod{border-radius:14px}
 .ch{border-radius:14px}
 .fm{border-radius:18px;overflow:hidden}
@@ -978,8 +978,9 @@ setAct(0);
 var ars=[
  {n:'Blue Team',c:'var(--ablue)',tags:['Suricata','OPNsense','Splunk','ELK','Wireshark','MITRE ATT&CK','Alert triage','Threat hunting','Detection engineering','Incident response','Log analysis','Volatility','winpmem','LiME','YARA','FTK Imager','Autopsy','Chain of custody','ISO 27037','ACPO'],mods:[]},
  {n:'Red Team & Security',c:'var(--ared)',tags:['Kali Linux','Nmap','Nessus','Burp Suite','Metasploit','Armitage','SQLmap','Nikto','Gobuster','FFUF','WhatWeb','theHarvester','Hydra','Aircrack-ng','Ettercap','WPA/WPA2 attacks','Evil twin','Black-box testing','OWASP'],mods:[]},
- {n:'Development & Systems',c:'var(--sage)',tags:['Python','Bash','PowerShell','SQL','Flask','Scikit-learn','Random Forest','LSTM','SHAP','React','NestJS','Unity','Linux','Windows'],mods:[]},
- {n:'Cloud & GRC',c:'var(--amber)',tags:['NIST','ISO/IEC 27001','ISO/IEC 27005','ISO/IEC 27701','ISO/IEC 27032','ISO/IEC 27018','Google Cloud','Microsoft Dynamics 365','Access control (RBAC, MFA)','Policy writing','Risk rating','Report writing'],mods:[]}
+ {n:'Development & Systems',c:'var(--sage)',tags:['Python','Bash','PowerShell','SQL','Flask','React','NestJS','Unity','Linux','Windows'],mods:[]},
+ {n:'Cloud & GRC',c:'var(--amber)',tags:['NIST','ISO/IEC 27001','ISO/IEC 27005','ISO/IEC 27701','ISO/IEC 27032','ISO/IEC 27018','Google Cloud','Microsoft Dynamics 365','Access control (RBAC, MFA)','Policy writing','Risk rating','Report writing'],mods:[]},
+ {n:'AI / ML',c:'var(--uv)',tags:['Python','Scikit-learn','Random Forest','LSTM','SHAP','Flask'],mods:[]}
 ];
 var seg=$('#seg'),apn=$('#apn');
 function setAr(i){
