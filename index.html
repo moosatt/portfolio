@@ -224,6 +224,22 @@ section.s{padding:110px 0 0}
 .tlv .ro{font-size:16px}
 .tlv .ds{margin-top:16px;color:var(--tx2);font-size:16px;line-height:1.65;max-width:34em}
 .modgr{margin-top:22px}.modgr h4{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}.modgr ul{list-style:none;margin:0;padding:0}.modgr li{display:grid;grid-template-columns:78px 1fr 44px;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--tx2)}.modgr li.mh{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);border-top:0;padding-top:0}.modgr .mc{font:500 12.5px var(--mono);color:var(--tx3)}.modgr .mn{color:var(--tx1)}.modgr .mg{text-align:right;font:500 13px var(--mono);color:var(--amber)}@media(max-width:560px){.modgr li{grid-template-columns:64px 1fr 34px;gap:8px;font-size:13.5px}}
+@media(min-width:821px){
+#experience{position:relative;isolation:isolate}
+#experience::before{content:"";position:absolute;inset:-24px -34px -30px;z-index:-1;border-radius:26px;border:1px solid var(--line);background:radial-gradient(circle at 12% 0%,rgba(169,149,199,.16),transparent 52%),radial-gradient(circle at 92% 100%,rgba(127,167,163,.14),transparent 52%),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 1.5px,transparent 1.5px 13px)}
+html[data-theme=light] #experience::before{background:radial-gradient(circle at 12% 0%,rgba(169,149,199,.20),transparent 52%),radial-gradient(circle at 92% 100%,rgba(127,167,163,.18),transparent 52%),repeating-linear-gradient(135deg,rgba(3,19,25,.04) 0 1.5px,transparent 1.5px 13px)}
+.rp.aca{border-top:3px solid var(--uv)!important}
+.rp.pro{border-top:3px solid var(--teal)!important}
+.modgr{margin-top:26px}
+.modgr h4{font-size:14px;color:var(--uv)}
+.modgr ul{border:1px solid rgba(169,149,199,.4);border-radius:12px;padding:10px 16px 6px;background:repeating-linear-gradient(135deg,rgba(169,149,199,.09) 0 1px,transparent 1px 8px),rgba(169,149,199,.04)}
+.modgr li{grid-template-columns:84px 1fr 58px;align-items:center;padding:11px 0;border-top:1px dashed rgba(169,149,199,.28)}
+.modgr li:nth-child(even):not(.mh){background:rgba(169,149,199,.07);margin:0 -16px;padding-left:16px;padding-right:16px}
+.modgr li.mh{border-top:0;padding:0 0 8px}
+.modgr .mn{font-size:15.5px;font-weight:500}
+.modgr .mg{font:700 26px/1 var(--display);color:var(--amber)}
+.modgr li.mh .mg{font:500 11px var(--mono);color:var(--tx3)}.modgr li.mh .mn{font:500 11px var(--mono);color:var(--tx3)}
+}
 .badge{display:inline-block;margin-top:16px;font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--uv);border:1px solid rgba(169,149,199,.5);background:rgba(169,149,199,.08);padding:10px 14px}
 
 /* arena */
