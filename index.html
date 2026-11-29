@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="MOOSATT - Moosa Thalakkat">
 <meta name="twitter:description" content="Cybersecurity graduate: red team to blue team, SOC analysis, detection engineering, DFIR and AI security.">
 <meta name="twitter:image" content="https://moosatt.vercel.app/og.png">
-<script>var th=null;try{th=localStorage.getItem("theme")}catch(e){}if(th!=="dark")document.documentElement.setAttribute("data-theme","light")</script>
+<script>var th=null;try{th=localStorage.getItem("theme2")}catch(e){}if(th!=="dark")document.documentElement.setAttribute("data-theme","light")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1050,7 +1050,7 @@ $('#themeBtn').onclick=function(){
   var h=document.documentElement,l=h.getAttribute('data-theme')==='light';
   h.classList.add('tnone');
   if(l)h.removeAttribute('data-theme');else h.setAttribute('data-theme','light');
-  try{localStorage.setItem('theme',l?'dark':'light')}catch(x){}
+  try{localStorage.setItem("theme2",l?"dark":"light")}catch(x){}
   void h.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.remove('tnone')})});
 };
 (function(){var o=document.getElementById('open');if(!o)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){o.remove();return}var h=new Date().getHours(),g=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';var sp=document.getElementById('ogS');if(sp)sp.textContent=g;requestAnimationFrame(function(){setTimeout(function(){o.classList.add('go')},2300);setTimeout(function(){o.classList.add('done')},3500)})})();
