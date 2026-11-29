@@ -1310,6 +1310,21 @@ header.nav{position:sticky!important;top:calc(10px + env(safe-area-inset-top))!i
 @media(max-width:420px){.wrap,.w{padding-left:16px;padding-right:16px}}
 @media(min-width:1500px){.vg{max-width:1500px}}
 @media(hover:none){*{-webkit-tap-highlight-color:transparent}}
+
+/* ===== smooth pinch-zoom on iOS: drop blur layers + pause motion while zooming ===== */
+@media(hover:none){
+ header.nav,.dock,.sheet .box,.ov,.sheet{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ header.nav,.dock{background:var(--obsidian)!important}
+ #glow,.cursor-glow,.glow{display:none!important}
+ svg.a,.pc,.art{will-change:auto!important}
+}
+html.zooming *,html.zooming *::before,html.zooming *::after{animation-play-state:paused!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.zooming .art svg.a{filter:none!important}
 </style>
+<script>(function(){var h=document.documentElement,t,last=1;function on(){h.classList.add('zooming');clearTimeout(t);t=setTimeout(function(){h.classList.remove('zooming')},350)}
+var vv=window.visualViewport;if(vv){vv.addEventListener('resize',function(){if(Math.abs(vv.scale-last)>0.001){on()}last=vv.scale})}
+document.addEventListener('touchstart',function(e){if(e.touches.length>1)on()},{passive:true});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)on()},{passive:true});
+['gesturestart','gesturechange'].forEach(function(n){document.addEventListener(n,on)})})();</script>
 </body>
 </html>
