@@ -766,7 +766,7 @@ html[data-theme=light]{--ablue:#2a5fbf;--ared:#b3262f}
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 
 /* fixed desktop layout, scaled to fit narrow viewers */
-(function(){var r=document.documentElement;function fit(){var w=window.innerWidth;r.style.zoom=w<980?(w/980):(w>=1100?0.85:1)}fit();addEventListener('resize',fit)})();
+(function(){var r=document.documentElement;function fit(){var w=window.innerWidth;r.style.zoom=w<980?(w/980):(w>=1100?0.72:1)}fit();addEventListener('resize',fit)})();
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ph(t){return '<span class="ph">'+t+'</span>'}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
