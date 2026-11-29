@@ -816,6 +816,7 @@ var chans=[
  {k:'Digital forensics · Volatility, Autopsy, FTK Imager',v:'3',u:'',l:'Forensic investigations: memory, email and disk',hex:'#4d8dff',n:'Digital Forensics',s:'Memory and email forensics',b:'Baseline comparison of memory images, email header analysis for a spear-phishing leak, and chain of custody documented under ISO 27037 and ACPO.'},
  {k:'Knowledge Bonds · Penetration testing',v:'15',u:'',l:'Severity-rated findings across 3 black-box tests',hex:'#ff4d5e',n:'Security Testing',s:'Knowledge Bonds internship',b:'Three external black-box penetration tests with severity-rated findings and formal reports, one reviewed and approved by a senior reviewer.'}
 ];
+function holdH(el,items){if(!el||!items.length)return;var was=items.map(function(x){return x.classList.contains('open')});el.classList.add('nomo');el.style.minHeight='0px';var best=0;items.forEach(function(_,i){items.forEach(function(x,j){x.classList.toggle('open',j===i)});var h=el.offsetHeight;if(h>best)best=h});items.forEach(function(x,j){x.classList.toggle('open',was[j])});el.style.minHeight=Math.ceil(best)+'px';void el.offsetHeight;el.classList.remove('nomo')}
 var acc=$('#acc'),cur=0,tm;
 function setCh(i){
   cur=i;var c=chans[i];if(typeof isoScene==='function')isoScene(i);$('.tele').style.setProperty('--tc',c.hex);$('#chn').textContent='0'+(i+1);
@@ -829,7 +830,7 @@ chans.forEach(function(c,i){
 });
 function restart(){clearInterval(tm);if(!reduce)tm=setInterval(function(){setCh((cur+1)%chans.length)},7000)}
 setCh(0);restart();
-function accFix(){var it=$$('#acc .ai'),base=0,m=0;it.forEach(function(a){base+=a.firstChild.offsetHeight+2});it.forEach(function(a){var h=a.querySelector('.bd>div').scrollHeight;if(h>m)m=h});acc.style.minHeight=(base+m+8*(it.length-1))+'px'}
+function accFix(){holdH(acc,$$('#acc .ai'))}
 accFix();addEventListener('resize',accFix);addEventListener('load',accFix);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(accFix);
 (function(){var tc=document.querySelector('meta[name=theme-color]');function u(){var l=document.documentElement.getAttribute('data-theme')==='light';tc.setAttribute('content',l?'#e4dcff':'#0a0d10')}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})();
 
@@ -901,7 +902,7 @@ pill.forEach(function(p,i){
   d.firstChild.onclick=function(){if(pcur===i&&d.classList.contains('open')){d.classList.remove('open');d.firstChild.lastChild.textContent='+';d.firstChild.setAttribute('aria-expanded','false')}else setPil(i);pilRestart()};
   pe.appendChild(d);
 });
-function pilFix(){var m=0;$$('.pil').forEach(function(x){var h=x.firstChild.offsetHeight+x.querySelector('.bd>div').scrollHeight+2;if(h>m)m=h});pe.style.minHeight=m+'px'}
+function pilFix(){holdH(pe,$$('.pil'))}
 setPil(0);pilRestart();pilFix();addEventListener('resize',pilFix);addEventListener('load',pilFix);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pilFix);
 
 /* vault art */
@@ -1320,6 +1321,25 @@ header.nav{position:sticky!important;top:calc(10px + env(safe-area-inset-top))!i
 }
 html.zooming *,html.zooming *::before,html.zooming *::after{animation-play-state:paused!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.zooming .art svg.a{filter:none!important}
+
+/* phone: 2 projects per row, compact cards */
+@media(max-width:700px){
+ .vg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .art{height:104px}
+ .pc .b{padding:11px 11px 13px}
+ .pc .m{font-size:9px;letter-spacing:.08em}
+ .pc h3{font-size:15px;line-height:1.2;margin:4px 0}
+ .pc .su{font-size:12.5px;line-height:1.45}
+ .tg{gap:4px;margin:9px 0 10px}.tg span{font-size:9px;padding:2px 5px}
+ .pc h4{font-size:9px}
+ .pc .ar{font-size:12px;line-height:1.5}
+ .rel{margin:10px 0;padding:9px 10px}.rel p{font-size:12px;line-height:1.45}.rel h4{font-size:9px}
+ .pc .acts .btn{font-size:12px;padding:9px 8px!important;min-height:40px}
+ .lk{font-size:12px;min-height:40px}
+ .pils{overflow-anchor:none}
+}
+.nomo,.nomo *{transition:none!important}
+#acc,#pils{overflow-anchor:none}
 </style>
 <script>(function(){var h=document.documentElement,t,last=1;function on(){h.classList.add('zooming');clearTimeout(t);t=setTimeout(function(){h.classList.remove('zooming')},350)}
 var vv=window.visualViewport;if(vv){vv.addEventListener('resize',function(){if(Math.abs(vv.scale-last)>0.001){on()}last=vv.scale})}
